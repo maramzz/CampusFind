@@ -1,10 +1,12 @@
 package com.campusfind.claimservice.repository;
 
-import com.campusfind.claimservice.models.Claim;
-import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
-public interface ClaimRepository extends JpaRepository<Claim, Long> {
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import com.campusfind.claimservice.models.Claim;
+
+public interface ClaimRepository extends MongoRepository<Claim, String> {
 
     List<Claim> findByItemId(Long itemId);
 

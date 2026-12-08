@@ -11,6 +11,9 @@ import com.campusfind.itemservice.models.ItemStatus;
 import com.campusfind.itemservice.models.ItemType;
 import com.campusfind.itemservice.repository.ItemRepository;
 
+import java.time.LocalDate;
+import com.campusfind.itemservice.exceptions.InvalidItemDateException;
+
 @Service
 public class ItemService {
 
@@ -21,6 +24,7 @@ public class ItemService {
     }
 
     public Item createItem(Item item) {
+        validateIncidentDate(item);
         return itemRepository.save(item);
     }
 
@@ -51,6 +55,8 @@ public class ItemService {
 
     public Item updateItem(Long id, Item updatedItem) {
         Item existingItem = getItemById(id);
+        
+        validateIncidentDate(updatedItem);
 
         existingItem.setTitle(updatedItem.getTitle());
         existingItem.setDescription(updatedItem.getDescription());
@@ -67,5 +73,11 @@ public class ItemService {
     public void deleteItem(Long id) {
         Item item = getItemById(id);
         itemRepository.delete(item);
+    }
+    private void validateIncidentDate(Item item) {
+        if (item.getDateOfIncident() != null
+                && item.getDateOfIncident().isAfter(LocalDate.now())) {
+            throw new InvalidItemDateException();
+        }
     }
 }
